@@ -1,82 +1,128 @@
-import { onAuthReady } from "/src/authentication.js";
 import { db } from "./firebaseConfig.js";
-import { doc, onSnapshot } from "firebase/firestore";
 import {
     collection,
     getDocs,
-    addDoc,
-    serverTimestamp,
+    doc,
+    setDoc
 } from "firebase/firestore";
-import { getDoc, setDoc, arrayUnion, arrayRemove } from "firebase/firestore";
-
-// Helper function to add the sample apps documents (Specific Apps).
-// https://stackoverflow.com/questions/48873465/how-to-add-sub-collection-to-a-document-in-firestore
-// https://firebase.google.com/docs/firestore/manage-data/add-data#web
-
 
 async function loadCategories() {
     const categorySelect = document.getElementById("appCategory");
-    const querySnapshot = await getDocs(collection(db, "apps2"));
-
-    querySnapshot.forEach((categoryDoc) => {
-        const option = document.createElement("option");
+    const categories = await getDocs(collection(db, "apps2"));
+    
+    categories.forEach((categoryDoc) => {
+        const option= document.createElement("option");
         option.value = categoryDoc.id;
         option.textContent = categoryDoc.id;
+
         categorySelect.appendChild(option);
+    });
 
+}
+
+async function loadAppSuggestions() {
+    const chosenCategory = document.getElementById("appCategory").value;
+    const suggestionList = document.getElementById("appSuggestions");
+    suggestionList.innerHTML = "";
+    
+    const apps = await getDocs(collection(db, "apps2", chosenCategory, "app_selection"));
+    
+    apps.forEach((appDoc) => {
+        const option = document.createElement("option");
+        option.value = appDoc.id;
+        suggestionList.appendChild(option)    
     });
 }
 
-loadCategories();
+document.getElementById("appCategory").addEventListener("change", loadAppSuggestions);
 
-// Demo 10
-// ---- (1) What to do when the review form is submitted ----
-async function submitReview(event) {
-    event.preventDefault();
 
-    const newReview = {
-        hikeDocID: hikeId,                                   // the PARENT (from the URL)
-        userID: currentUser.uid,                             // who
-        userName: currentUser.displayName || currentUser.email,
-        title: document.getElementById("reviewTitle").value,
-        rating: Number(document.getElementById("reviewRating").value),
-        text: document.getElementById("reviewText").value,
-        timestamp: serverTimestamp()                         // when
-    };
 
-    try {
-        await addDoc(collection(db, "reviews"), newReview);
-        event.target.reset();     // clear the form
-        displayReviews();         // re-read the list so the new review shows (Step 1.3)
-    } catch (error) {
-        alert(`Error saving review:\n${error.code || ""}\n${error.message || error}`);
+function addStep() {
+    const container = document.getElementById("stepsContainer");
+    const firstStep = container.querySelector(".step");
+
+    const newStep = firstStep.cloneNode(true);
+    newStep.removeAttribute("id");
+
+    newStep.querySelectorAll("input").forEach((input) => {
+        input.value = "";
+    });
+
+    container.appendChild(newStep);  
+}
+
+
+document.getElementById("addStepBtn").addEventListener("click", addStep);
+
+function removeStep(event) {
+    const removeButton = event.target.closest(".remove-step-btn");
+    if (!removeButton) {
+        return;
     }
+
+    const container = document.getElementById("stepsContainer");
+    if (container.querySelectorAll(".step").length === 1) {
+        alert("A tutorial needs at least one step");
+        return;
+    }
+
+    removeButton.closest(".step").remove();
 }
 
-// ---- (2) Connect it: "form, when you are submitted, run submitReview" ----
-document.getElementById("databaseForm").addEventListener("submit", submitReview);
+document.getElementById("stepsContainer").addEventListener("click", removeStep);
 
+async function saveTutorial(submit) {
+    submit.preventDefault();
 
-// Adds an app (document) to the apps collection
-async function addApp(appName, appPlatform) {
-    const appsRef = collection(db, "apps2");
-    console.log("Adding sample apps data...");
-    await addDoc(appsRef, {
-        name: appName,
-        platform: appPlatform,
+    const chosenCategory = document.getElementById("appCategory").value;
+    const givenAppName = document.getElementById("appName").value;
+    const givenTutorialName = document.getElementById("optionName").value;
+    const stepTitles = Array.from(document.querySelectorAll(".step-title")).map((input) => input.value);
+    const stepDescriptions = Array.from(document.querySelectorAll(".step-description")).map((input) => input.value);
+    const stepImages = Array.from(document.querySelectorAll(".step-image")).map((input) => input.value);
+    
+    
+    
+    if (chosenCategory === "" || givenAppName === "" || givenTutorialName === "" ||
+        stepTitles.includes("") || stepDescriptions.includes("") || stepImages.includes("")) 
+        {
+            alert("Please fill in every box");
+            return;
+        }
+        
+    let finalAppName = givenAppName;
+    const existingApps = await getDocs(collection(db, "apps2", chosenCategory, "app_selection"));
+    existingApps.forEach((appDoc) => {
+        if (appDoc.id.toLocaleLowerCase() === givenAppName.toLocaleLowerCase())
+        finalAppName = appDoc.id;
+    })
+        
+    const appRef = doc(db, "apps2", chosenCategory, "app_selection", finalAppName);
+    const tutorialRef = doc(db, "apps2", chosenCategory, "app_selection", finalAppName, "app_options", givenTutorialName );
+    const existingTutorial = await getDoc(tutorialRef);
+    
+    if (existingTutorial.exists()) {
+        alert("Tutorial Name already Exists");
+        return
+    }
+
+    await setDoc(tutorialRef, {
+        step_title: stepTitles,
+        step_description: stepDescriptions,
+        step_image: stepImages,
     });
+
+    await setDoc(appRef, { name: finalAppName }, { merge: true });
+    
+    alert("Your Tutorial was successfully added!")
+    document.getElementById("databaseForm").reset();
+    document.querySelectorAll(".step").forEach((step, index) => {
+    if (index > 0) step.remove();
+});
 }
 
+document.getElementById("databaseForm").addEventListener("submit", saveTutorial);
 
-// Adds steps to an option
-// Note, stepDescriptions, stepImagePaths are both an array
-// step_title is a string
-async function addSteps(appId, optionId, stepDescriptions, stepImagePaths, stepTitle) {
-    const stepsRef = collection(db, "apps2", appId, optionId);
-    console.log("Adding sample steps data...");
-    await addDoc(stepsRef, {
-        descriptions: stepDescriptions,
-        imagePaths: stepImagePaths,
-        title: stepTitle,
-    });
-}
+
+loadCategories()

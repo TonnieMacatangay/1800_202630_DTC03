@@ -35,7 +35,11 @@ const nextButton = document.getElementById("next-step");
 // Display the current step.
 async function displayStep() {
   try {
-    tutorialTitle.textContent = tutorial.step_title;
+    if (tutorial.step_title.length > 1) {
+      tutorialTitle.textContent = tutorial.step_title[0];
+    } else {
+      tutorialTitle.textContent = tutorial.step_title;
+    }
   } catch (error) {
     console.error("Error getting categories: ", error);
   }
@@ -58,7 +62,11 @@ async function displayStep() {
   stepHeading.textContent = `Step ${currentStep + 1} of ${tutorial.step_description.length}`;
 
   stepInstruction.textContent = tutorial.step_description[currentStep];
-  stepCaption.textContent = tutorial.step_title;
+  if (tutorial.step_title.length > 1) {
+      stepCaption.textContent = tutorial.step_title[0];
+  } else {
+      stepCaption.textContent = tutorial.step_title;
+  }
   imagePlaceholder.textContent = `Screenshot for Step ${currentStep + 1}`;
   // Display the screenshot for each video-call step.
   // Display screenshots for the selected tutorial.

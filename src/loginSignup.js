@@ -25,6 +25,7 @@ function initAuthUI() {
   const loginForm = document.getElementById("loginForm");
   const signupForm = document.getElementById("signupForm");
   const redirectUrl = "index.html";
+
   // --- Helper Functions ---
   // Toggle element visibility
   function setVisible(el, visible) {

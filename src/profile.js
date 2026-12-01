@@ -3,7 +3,7 @@ import { onAuthReady, logoutUser } from "./authentication.js";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 
 // The fields we store in Firestore (email comes from Auth, not from here)
-const fields = ["name", "country", "school", "bio"];
+const fields = ["name", "country", "phoneType", "bio"];
 let currentUser = null;
 let favourites = [];
 
@@ -108,10 +108,7 @@ async function displayFavourites() {
     // console.log("favourite: ", favouriteID)
 
     // Check that this is a tutorial from the database.
-    if (
-      parts.length === 6 &&
-      parts[0] === "apps2"
-    ) {
+    if (parts.length === 6 && parts[0] === "apps2") {
       try {
         const tutorialSnapshot = await getDoc(doc(db, favouriteID));
 

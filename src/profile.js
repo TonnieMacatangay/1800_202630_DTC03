@@ -119,10 +119,9 @@ async function displayFavourites() {
           let newCard = cardTemplate.content.cloneNode(true);
 
           newCard.querySelector("#favourite-title").textContent = parts[5];
-          newCard.querySelector("#favourite-description").textContent =
-            parts[3];
-          newCard.querySelector("#favourite-image").src =
-            `/images/${tutorial.step_image[0]}`;
+          newCard.querySelector("#favourite-description").textContent = parts[3];
+          const image = tutorial.step_image[0];
+          newCard.querySelector("#favourite-image").src = image.startsWith("data:") ? image : `/images/${image}`;
 
           newCard.querySelector("#favourite-link").href =
             `app-tutorial.html?category=${parts[1].replaceAll(" ", "-")}&app-id=${parts[3].replaceAll(" ", "-")}&option=${parts[5].replaceAll(" ", "-")}`;

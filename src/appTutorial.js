@@ -67,7 +67,8 @@ async function displayStep() {
     stepImage.classList.add("d-none");
     imagePlaceholder.classList.remove("d-none");
   } else {
-    stepImage.src = `/images/${tutorial.step_image[currentStep]}`;
+    const image = tutorial.step_image[currentStep];
+    stepImage.src = image.startsWith("data:") ? image : `/images/${image}`;
     // stepImage.alt = `WhatsApp tutorial step ${currentStep + 1}`; FIX LATER
     stepImage.hidden = false;
     stepImage.classList.remove("d-none");

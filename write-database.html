@@ -75,8 +75,9 @@
                                 <input type="text" class="form-control step-description" placeholder="e.g. Open Telegram on your phone"/>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Step Image Path</label>
-                                <input type="text" class="form-control step-image"/>
+                                <label class="form-label">Step Image</label>
+                                <input type="file" class="form-control step-image" accept="image/*" />
+                                <img class="step-preview mt-2 rounded" style="max-height: 150px;" hidden />
                             </div>
                             <button type="button" class="btn btn-outline-danger btn-sm remove-step-btn">Remove Step</button>
                         </div>

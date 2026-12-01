@@ -69,8 +69,8 @@ export async function signupUser(name, email, password) {
     await setDoc(doc(db, "users", user.uid), {
       name: name,
       email: email,
-      country: "Canada",
-      school: "BCIT",
+      country: "",
+      phoneType: "",
     });
 
     console.log("Firestore user document created successfully!");
@@ -89,7 +89,7 @@ export async function signupUser(name, email, password) {
 // logoutUser()
 // -------------------------------------------------------------
 // Signs out the currently logged-in user and redirects them
-// back to the login page (index.html).
+// back to the homepage (index.html).
 //
 // Usage:
 //   await logoutUser();

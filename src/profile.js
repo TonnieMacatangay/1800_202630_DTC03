@@ -3,7 +3,7 @@ import { onAuthReady, logoutUser } from "./authentication.js";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 
 // The fields we store in Firestore (email comes from Auth, not from here)
-const fields = ["name", "country", "school", "bio"];
+const fields = ["name", "country", "phoneType", "bio"];
 let currentUser = null;
 let favourites = [];
 
@@ -108,10 +108,7 @@ async function displayFavourites() {
     // console.log("favourite: ", favouriteID)
 
     // Check that this is a tutorial from the database.
-    if (
-      parts.length === 6 &&
-      parts[0] === "apps2"
-    ) {
+    if (parts.length === 6 && parts[0] === "apps2") {
       try {
         const tutorialSnapshot = await getDoc(doc(db, favouriteID));
 
@@ -122,8 +119,10 @@ async function displayFavourites() {
           let newCard = cardTemplate.content.cloneNode(true);
 
           newCard.querySelector("#favourite-title").textContent = parts[5];
-          newCard.querySelector("#favourite-description").textContent = parts[3];
-          newCard.querySelector("#favourite-image").src = `/images/${tutorial.step_image[0]}`;
+          newCard.querySelector("#favourite-description").textContent =
+            parts[3];
+          newCard.querySelector("#favourite-image").src =
+            `/images/${tutorial.step_image[0]}`;
 
           newCard.querySelector("#favourite-link").href =
             `app-tutorial.html?category=${parts[1].replaceAll(" ", "-")}&app-id=${parts[3].replaceAll(" ", "-")}&option=${parts[5].replaceAll(" ", "-")}`;

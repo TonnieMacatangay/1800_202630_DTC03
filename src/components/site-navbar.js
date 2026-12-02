@@ -32,7 +32,7 @@ class SiteNavbar extends HTMLElement {
                 <div class="container-fluid">
                     <a class="navbar-brand" href="/">
                         <img src="/images/logo.jpg" height="36" alt="DTC03 App logo">
-                        DTC03 App
+                        EasyLearn
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

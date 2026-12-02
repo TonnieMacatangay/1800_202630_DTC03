@@ -35,7 +35,7 @@ const nextButton = document.getElementById("next-step");
 // Display the current step.
 async function displayStep() {
   try {
-    if (tutorial.step_title.length > 1) {
+    if (Array.isArray(tutorial.step_title)) {
       tutorialTitle.textContent = tutorial.step_title[currentStep];
     } else {
       tutorialTitle.textContent = tutorial.step_title;
@@ -62,7 +62,7 @@ async function displayStep() {
   stepHeading.textContent = `Step ${currentStep + 1} of ${tutorial.step_description.length}`;
 
   stepInstruction.textContent = tutorial.step_description[currentStep];
-  if (tutorial.step_title.length > 1) {
+  if (Array.isArray(tutorial.step_title)) {
       stepCaption.textContent = tutorial.step_title[currentStep];
   } else {
       stepCaption.textContent = tutorial.step_title;

@@ -20,7 +20,7 @@ async function displayAppsDynamically() {
             const app = appDoc.data();
             // console.log("App: ", appDoc)
             // Create the Cards based on each document in apps collection in database
-            newCard.querySelector("#card-link").href = `apps.html?category=${app.category}`
+            newCard.querySelector("#card-link").href = `apps.html?category=${appDoc.id.replaceAll(" ", "-")}`
             newCard.querySelector("#card-image").src = `/images/${app.category_image}`
             newCard.querySelector("#card-title").textContent = appDoc.id;
             newCard.querySelector("#card-description").textContent = app.category_description;

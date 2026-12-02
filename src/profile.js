@@ -124,7 +124,7 @@ async function displayFavourites() {
           newCard.querySelector("#favourite-image").src = image.startsWith("data:") ? image : `/images/${image}`;
 
           newCard.querySelector("#favourite-link").href =
-            `app-tutorial.html?category=${parts[1].replaceAll(" ", "-")}&app-id=${parts[3].replaceAll(" ", "-")}&option=${parts[5].replaceAll(" ", "-")}`;
+            `app_tutorial.html?category=${parts[1].replaceAll(" ", "-")}&app-id=${parts[3].replaceAll(" ", "-")}&option=${parts[5].replaceAll(" ", "-")}`;
 
           container.appendChild(newCard);
         }

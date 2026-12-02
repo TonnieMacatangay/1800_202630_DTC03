@@ -65,7 +65,7 @@ async function displayAppsDynamically() {
         newButton.querySelector("#appsButton").textContent = appDoc.id;
         // appDoc.id will pass the generated ID of each document (Options in this case)
         newButton.querySelector("#appsButton").href =
-          `app-tutorial.html?category=${appCategory.replaceAll(" ", "-")}&app-id=${appName.replaceAll(" ", "-")}&option=${appDoc.id.replaceAll(" ", "-")}`;
+          `app_tutorial.html?category=${appCategory.replaceAll(" ", "-")}&app-id=${appName.replaceAll(" ", "-")}&option=${appDoc.id.replaceAll(" ", "-")}`;
       }
       // Attach the button to our page
       document.getElementById("appsGoHere").appendChild(newButton);

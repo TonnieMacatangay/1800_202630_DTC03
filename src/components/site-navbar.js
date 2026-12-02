@@ -46,7 +46,7 @@ class SiteNavbar extends HTMLElement {
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="/write-database.html">Add</a>
+                                <a class="nav-link" href="/write_database.html">Add</a>
 
                             </li>
 
@@ -127,7 +127,7 @@ function sendToNextPage() {
     searchBar.addEventListener("change", function () {
         let searchQueryString = document.getElementById("searchBar").value.replaceAll(" ", "-");
         console.log(searchQueryString);
-        window.location.assign(`search-results.html?search=${searchQueryString}`);
+        window.location.assign(`search_results.html?search=${searchQueryString}`);
     });
 }
 sendToNextPage();

@@ -27,11 +27,11 @@
                 What do you need help with?
             </h1>
             <div class="d-flex flex-row align-items-center justify-content-center mx-auto">
-                <input id="searchBar" type="text" placeholder="Search.." class="mx-2 mb-3" />
-                <a
+                <input id="searchBar" class="form-control d-none d-sm-block w-auto" type="search" placeholder="Search" aria-label="Search">
+                <button
                     id="searchButton"
                     href=""
-                    class="btn mx-2 mb-3"
+                    class="btn mx-2"
                     style="
                         --bs-btn-bg: #024a56;
                         --bs-btn-border-color: #024a56;
@@ -41,7 +41,7 @@
                         --bs-btn-hover-color: #fff;
                     "
                 >Search
-                </a>
+            </button>
             </div>
         </main>
 
@@ -51,8 +51,9 @@
         <!---------------------------------------------->
 
         <!-- Link to scripts of your own -->
-        <script type="module" src="/src/search-bar.js"></script>
-        <script type="module" src="/src/components/site-footer.js"></script>
-        <script type="module" src="./src/components/site-navbar.js"></script>
+        <script type="module" src="./src/search-bar.js"></script>
+        <script type="module" src="./src/components/site-footer.js"></script>
+        <!-- search_bar.html is only visible for mobile pages; don't need a navbar here -->
+        <!-- <script type="module" src="./src/components/site-navbar.js"></script> -->
     </body>
 </html>

@@ -1,5 +1,5 @@
 import { db } from "./firebaseConfig.js";
-import { doc, collection, getDocs } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore";
 
 const params = new URL(window.location.href).searchParams;
 const searchQuery = params.get("search").replaceAll("-", " ");
@@ -50,7 +50,10 @@ async function getAllResults() {
                             if (`${category.id} ${app.id} ${appOption.id}`.toLowerCase().includes(searchQuery.toLowerCase())) {
                                 newCard.querySelector("#card-link").href =
                                     `app_tutorial.html?category=${category.id.replaceAll(" ", "-")}&app-id=${app.id.replaceAll(" ", "-")}&option=${appOption.id.replaceAll(" ", "-")}`;
-                                newCard.querySelector("#card-image").src = `/images/${appOption.data().step_image[0]}`;
+                                newCard.querySelector("#card-image").src =
+                                    appOption.data().step_image[0].startsWith("data:")
+                                        ? `${appOption.data().step_image[0]}`
+                                        : `/images/${appOption.data().step_image[0]}`;
                                 newCard.querySelector("#card-title").textContent = category.id;
                                 newCard.querySelector("#card-header").textContent = app.id;
                                 newCard.querySelector("#card-description").textContent = appOption.id;

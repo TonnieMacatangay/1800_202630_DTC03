@@ -28,11 +28,11 @@ class SiteNavbar extends HTMLElement {
   renderNavbar() {
     this.innerHTML = `
             <!-- Navbar: single source of truth -->
-            <nav class="sticky-top navbar navbar-expand-lg  d-lg-flex" style="${NAVBAR_COLOURS}">
+            <nav class="sticky-top navbar navbar-expand-lg d-lg-flex d-none d-md-block" style="${NAVBAR_COLOURS}">
                 <div class="container-fluid">
                     <a class="navbar-brand" href="/">
                         <img src="/images/logo.jpg" height="36" alt="DTC03 App logo">
-                        DTC03 App
+                        EasyLearn
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,7 @@ class SiteNavbar extends HTMLElement {
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="/write-database.html">Add</a>
+                                <a class="nav-link" href="/write_database.html">Add</a>
 
                             </li>
 
@@ -59,10 +59,10 @@ class SiteNavbar extends HTMLElement {
 
 
                         <div class="d-flex align-items-center gap-2 ms-lg-2" id="rightControls">
-                            <form class="nav-underline d-flex align-items-center gap-2 my-2 my-lg-0" id="navSearch" role="search">
-                                <input class="form-control d-none d-sm-block w-auto" type="search" placeholder="Search" aria-label="Search">
+                            <div class="nav-underline d-flex align-items-center gap-2 my-2 my-lg-0" id="navSearch" role="search">
+                                <input id="searchBar" class="form-control d-none d-sm-block w-auto" type="search" placeholder="Search" aria-label="Search">
 
-                            </form>
+                            </div>
                             <div id="authControls" class="auth-controls d-flex align-items-center gap-2 my-2 my-lg-0">
                                 <!-- populated by JS -->
                             </div>
@@ -122,3 +122,12 @@ class SiteNavbar extends HTMLElement {
 }
 
 customElements.define("site-navbar", SiteNavbar);
+
+function sendToNextPage() {
+    searchBar.addEventListener("change", function () {
+        let searchQueryString = document.getElementById("searchBar").value.replaceAll(" ", "-");
+        console.log(searchQueryString);
+        window.location.assign(`search_results.html?search=${searchQueryString}`);
+    });
+}
+sendToNextPage();

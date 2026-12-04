@@ -11,13 +11,13 @@ import {
 import { onAuthStateChanged } from "firebase/auth";
 
 const params = new URL(window.location.href).searchParams;
-const appCategory = params.get("category");
-const appId = params.get("app-id");
-const optionId = params.get("option");
+const appCategory = params.get("category").replaceAll("-", " ");
+const appId = params.get("app-id").replaceAll("-", " ");
+const optionId = params.get("option").replaceAll("-", " ");
 
-console.log("appCategory:", appCategory);
-console.log("appId:", appId);
-console.log("option:", optionId);
+// console.log("appCategory:", appCategory);
+// console.log("appId:", appId);
+// console.log("option:", optionId);
 
 let currentStep = 0;
 let tutorial;
@@ -35,7 +35,11 @@ const nextButton = document.getElementById("next-step");
 // Display the current step.
 async function displayStep() {
   try {
-    tutorialTitle.textContent = tutorial.step_title;
+    if (Array.isArray(tutorial.step_title)) {
+      tutorialTitle.textContent = tutorial.step_title[currentStep];
+    } else {
+      tutorialTitle.textContent = tutorial.step_title;
+    }
   } catch (error) {
     console.error("Error getting categories: ", error);
   }
@@ -58,7 +62,11 @@ async function displayStep() {
   stepHeading.textContent = `Step ${currentStep + 1} of ${tutorial.step_description.length}`;
 
   stepInstruction.textContent = tutorial.step_description[currentStep];
-  stepCaption.textContent = tutorial.step_title;
+  if (Array.isArray(tutorial.step_title)) {
+      stepCaption.textContent = tutorial.step_title[currentStep];
+  } else {
+      stepCaption.textContent = tutorial.step_title;
+  }
   imagePlaceholder.textContent = `Screenshot for Step ${currentStep + 1}`;
   // Display the screenshot for each video-call step.
   // Display screenshots for the selected tutorial.
@@ -67,7 +75,8 @@ async function displayStep() {
     stepImage.classList.add("d-none");
     imagePlaceholder.classList.remove("d-none");
   } else {
-    stepImage.src = `/images/${tutorial.step_image[currentStep]}`;
+    const image = tutorial.step_image[currentStep];
+    stepImage.src = image.startsWith("data:") ? image : `/images/${image}`;
     // stepImage.alt = `WhatsApp tutorial step ${currentStep + 1}`; FIX LATER
     stepImage.hidden = false;
     stepImage.classList.remove("d-none");
@@ -85,7 +94,7 @@ async function displayStep() {
 async function readTutorial() {
   try {
     // Reference to the selected WhatsApp tutorial
-    const tutorialRef = doc(db, "apps", appId, "app_options", optionId);
+    const tutorialRef = doc(db, "apps2", appCategory, "app_selection", appId, "app_options", optionId);
 
     // Read the document from Firestore
     const tutorialSnapshot = await getDoc(tutorialRef);
@@ -93,7 +102,8 @@ async function readTutorial() {
     if (tutorialSnapshot.exists()) {
       // Get the information stored in Firestore
       tutorial = tutorialSnapshot.data();
-      console.log("Tutorial loaded from Firestore:", tutorial);
+      console.log("Tutorial loaded from Firestore");
+      // console.log("Tutorial loaded from Firestore", tutorial);
 
       // Show the first step
       currentStep = 0;
@@ -134,7 +144,7 @@ let signedInUser = null;
 let isFavourite = false;
 
 // Identify this tutorial in the user's favourites.
-const favouriteID = "apps/" + appId + "/app_options/" + optionId;
+const favouriteID = "apps2/" + appCategory + "/app_selection/" + appId + "/app_options/" + optionId;
 // Update the heart button.
 function updateFavouriteButton() {
   if (isFavourite) {

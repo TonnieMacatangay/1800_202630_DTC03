@@ -3,7 +3,7 @@ import { onAuthReady, logoutUser } from "./authentication.js";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 
 // The fields we store in Firestore (email comes from Auth, not from here)
-const fields = ["name", "country", "school", "bio"];
+const fields = ["name", "country", "phoneType", "bio"];
 let currentUser = null;
 let favourites = [];
 
@@ -93,7 +93,7 @@ document.getElementById("logoutBtn").addEventListener("click", logoutUser);
 // Display the user's favourite tutorials.
 async function displayFavourites() {
   const container = document.getElementById("favourites-container");
-  const buttonTemplate = document.getElementById("appsButtonTemplate");
+  const cardTemplate = document.getElementById("favouriteCardTemplate");
 
   if (favourites.length === 0) {
     container.innerHTML =
@@ -105,29 +105,28 @@ async function displayFavourites() {
 
   favourites.forEach(async function (favouriteID) {
     const parts = favouriteID.split("/");
+    // console.log("favourite: ", favouriteID)
 
-    // Check that this is a tutorial from the new database.
-    if (
-      parts.length === 4 &&
-      parts[0] === "apps" &&
-      parts[2] === "app_options"
-    ) {
+    // Check that this is a tutorial from the database.
+    if (parts.length === 6 && parts[0] === "apps2") {
       try {
         const tutorialSnapshot = await getDoc(doc(db, favouriteID));
 
         if (tutorialSnapshot.exists()) {
           const tutorial = tutorialSnapshot.data();
 
-          // Clone Tonnie's button template.
-          let newButton = buttonTemplate.content.cloneNode(true);
+          // Clone mr Ruegers card template.
+          let newCard = cardTemplate.content.cloneNode(true);
 
-          newButton.querySelector("#appsButton").textContent =
-            tutorial.option_name;
+          newCard.querySelector("#favourite-title").textContent = parts[5];
+          newCard.querySelector("#favourite-description").textContent = parts[3];
+          const image = tutorial.step_image[0];
+          newCard.querySelector("#favourite-image").src = image.startsWith("data:") ? image : `/images/${image}`;
 
-          newButton.querySelector("#appsButton").href =
-            `app-tutorial.html?app-id=${parts[1]}&option=${parts[3]}`;
+          newCard.querySelector("#favourite-link").href =
+            `app_tutorial.html?category=${parts[1].replaceAll(" ", "-")}&app-id=${parts[3].replaceAll(" ", "-")}&option=${parts[5].replaceAll(" ", "-")}`;
 
-          container.appendChild(newButton);
+          container.appendChild(newCard);
         }
       } catch (error) {
         console.error("Error loading favourite tutorial:", error);

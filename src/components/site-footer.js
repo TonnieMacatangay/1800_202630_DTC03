@@ -6,7 +6,7 @@ const TEAL = "#4d998f";
 const DEEP_TEAL = "#024a56";
 
 
-// Bootstrap white text, teal when hover over
+// white text, teal when hover over
 const BUTTON_COLOURS = `
 
 --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-hover-bg: ${TEAL};
@@ -17,7 +17,7 @@ const BUTTON_COLOURS = `
   ;
 
 
-// highlight page locator
+// highlight page
 function cleanPath(path) {
   return path.replace(/(index)?\.html$/, "").replace(/\/$/, "") || "/";
 
@@ -36,7 +36,7 @@ class SiteFooter extends HTMLElement {
     );}
 
     this.innerHTML = `
-        <footer class="py-4 mt-5 text-center d-md-none" style="background-color: ${MIST}; color: ${DEEP_TEAL}">
+        <footer class="py-4 mt-5 text-center d-none d-md-block" style="background-color: ${MIST}; color: ${DEEP_TEAL}">
             <p class="mb-0">&copy; 2026 BCIT COMP1800</p>
         </footer>
 
@@ -51,12 +51,12 @@ class SiteFooter extends HTMLElement {
                     <span class="small fw-medium">Home</span>
                 </a>
 
-                <a href="/search.html" style="${BUTTON_COLOURS}" class="btn flex-fill d-flex flex-column align-items-center gap-1 py-2">
+                <a href="/search_bar.html" style="${BUTTON_COLOURS}" class="btn flex-fill d-flex flex-column align-items-center gap-1 py-2">
                     <i class="bi bi-search fs-4 lh-1" aria-hidden="true"></i>
                     <span class="small fw-medium">Search</span>
                 </a>
 
-                <a href="/write-database.html" style="${BUTTON_COLOURS}" class="btn flex-fill d-flex flex-column align-items-center gap-1 py-2">
+                <a href="/write_database.html" style="${BUTTON_COLOURS}" class="btn flex-fill d-flex flex-column align-items-center gap-1 py-2">
                     <i class="bi bi-plus-circle fs-4 lh-1" aria-hidden="true"></i>
                     <span class="small fw-medium">Add</span>
                 </a>

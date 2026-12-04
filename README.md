@@ -2,7 +2,7 @@
 
 ## Overview
 
-Elmo Hikes is a client-side JavaScript web application that helps older users solve common internet tasks and problems. The app displays a curated list of tutorials, each with steps that include an image with a description. Users can browse the list and mark their favorite tutorials for easy access later.
+EasyLearn is a client-side JavaScript web application that helps older users solve common internet tasks and problems. The app displays a curated list of tutorials, each with steps that include an image with a description. Users can browse the list and mark their favorite tutorials for easy access later.
 
 Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
 
